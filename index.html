@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MNIST Digit Recognizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>MNIST CNN Classifier</h2>
+
+    <div class="tab-buttons">
+        <button class="tab-btn active" onclick="switchTab('draw')">Draw Digit</button>
+        <button class="tab-btn" onclick="switchTab('upload')">Upload Image</button>
+    </div>
+
+    <!-- TAB 1: DRAW CANVAS -->
+    <div id="drawTab" class="tab-content active">
+        <canvas id="canvas" width="280" height="280"></canvas>
+        <div class="actions">
+            <button class="btn-clear" onclick="clearCanvas()">Clear</button>
+            <button class="btn-predict" onclick="predictFromCanvas()">Predict</button>
+        </div>
+    </div>
+
+    <!-- TAB 2: FILE UPLOAD -->
+    <div id="uploadTab" class="tab-content">
+        <div class="file-input-container">
+            <input type="file" id="fileInput" accept="image/*" />
+        </div>
+        <button class="btn-predict" onclick="predictFromFile()">Predict</button>
+    </div>
+
+    <div id="loading">Sending image to Render API...</div>
+
+    <!-- RESULT DISPLAY -->
+    <div class="result-box">
+        <div class="result-title">Prediction</div>
+        <div class="prediction-text" id="result">-</div>
+        <div class="confidence-text" id="confidence">Confidence: -</div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
